@@ -24,7 +24,7 @@ export const personalData = {
     emailSecondary: "mailto:qadeesasghar404@gmail.com"
   },
   stats: [
-    { label: "Projects Completed", value: "5+" },
+    { label: "Projects Completed", value: "4+" },
     { label: "Tech Stack Tools", value: "15+" },
     { label: "UET SE Batch", value: "2025-29" },
     { label: "Core Stack", value: ".NET / React" }
@@ -66,24 +66,6 @@ export const projectsData = [
     ],
     github: "https://github.com/Qadees-Asghar/SERVIGO-2.0",
     icon: "Globe"
-  },
-  {
-    id: "chess-ai",
-    title: "Minimax Chess Engine & AI",
-    category: "AI & Algorithms",
-    badge: "C# / Minimax AI",
-    status: "Featured",
-    summary: "Single-file OOP Chess Engine featuring Minimax lookahead AI, complete move validation, and PGN move history.",
-    description: "A complete Chess Game Engine built in C# with a custom GDI+ Windows Forms interface. Implements strict FIDE rules including castling, en-passant, pawn promotion, check/checkmate detection, along with a 2-ply Minimax AI bot with position evaluation scoring.",
-    tech: ["C#", ".NET Framework", "Minimax Algorithm", "OOP Design", "GDI+ Graphics", "PGN History"],
-    highlights: [
-      "Deep OOP hierarchy for piece movement vectors (King, Queen, Rook, Bishop, Knight, Pawn)",
-      "Minimax AI algorithm evaluating material balance & board positioning",
-      "Complete check, checkmate, stalemate, and illegal move prevention",
-      "Game Save/Load functionality with algebraic move notation history"
-    ],
-    github: "https://github.com/Qadees-Asghar/ChessGame",
-    icon: "Cpu"
   },
   {
     id: "servigo-1",
@@ -135,7 +117,7 @@ export const projectsData = [
       "Interactive portal for patient vs doctor entry pathways",
       "Multi-department overview cards and emergency hotline header"
     ],
-    github: "https://github.com/Qadees-Asghar/Linquora-Web",
+    github: "https://github.com/Qadees-Asghar/Linquora",
     icon: "Layout"
   }
 ];
@@ -201,10 +183,9 @@ Batch  : 2025 - 2029 (Batch 2025)
 Dept   : Department of Computer Science`,
   
   projects: `1. SERVIGO 2.0     - ASP.NET Core MVC Web Booking Portal
-2. Chess Engine    - Minimax AI & C# FIDE Rules Engine
-3. SERVIGO 1.0     - C# .NET WinForms & SQL Server 3NF App
-4. Linquora 2.0    - Python Hospital Management CLI
-5. Linquora Web    - Healthcare UI Portal`,
+2. SERVIGO 1.0     - C# .NET WinForms & SQL Server 3NF App
+3. Linquora 2.0    - Python Hospital Management CLI
+4. Linquora Web    - Healthcare UI Portal`,
   
   skills: `Languages : C#, Python, SQL, JS, HTML/CSS
 Frameworks: ASP.NET Core MVC, .NET WinForms, ADO.NET, React, Tailwind
