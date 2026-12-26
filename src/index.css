@@ -161,3 +161,25 @@
 .cursor-text .cursor-ring {
   opacity: 0;
 }
+
+/* Skills shown as keyboard keys */
+.keycap {
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 0.8125rem;
+  line-height: 1.1rem;
+  color: #e6edf3;
+  background: #2b3547;
+  box-shadow: 0 4px 0 #05070a;
+  transition: transform 0.12s, box-shadow 0.12s, background-color 0.12s;
+}
+.keycap:hover {
+  background: #2f81f7;
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #05070a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .keycap {
+    transition: none;
+  }
+}

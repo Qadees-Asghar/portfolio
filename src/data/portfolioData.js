@@ -197,11 +197,11 @@ export const skillsMatrix = [
   },
   {
     category: "Deployment",
-    skills: ["Docker", "Vercel", "Render", "Sandboxes"],
+    skills: ["Docker", "Vercel", "Render", "Sandboxes", "Supabase", "Railway"],
   },
   {
     category: "AI tools",
-    skills: ["Claude Code", "Gemini", "Google AI Studio", "Antigravity"],
+    skills: ["Claude Code", "Gemini", "Google AI Studio", "Antigravity", "Grok", "Kiro", "Codex", "Lovable", "Replit"],
   },
 ];
 

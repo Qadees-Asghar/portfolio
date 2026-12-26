@@ -9,13 +9,13 @@ export default function Skills() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader title={<span id="skills-heading">Skills and tools</span>} />
 
-        <Reveal className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px rounded-xl overflow-hidden border border-dev-border bg-dev-border">
+        <Reveal className="rounded-2xl border border-dev-borderStrong bg-dev-surface p-4 sm:p-7 space-y-5">
           {skillsMatrix.map((group) => (
-            <div key={group.category} className="bg-dev-surface p-5">
-              <h3 className="font-mono text-xs text-dev-accentHover">{group.category}</h3>
-              <ul className="mt-3 flex flex-wrap gap-1.5">
+            <div key={group.category} className="grid md:grid-cols-[11rem_1fr] gap-2 md:gap-4 md:items-start">
+              <h3 className="font-mono text-xs text-dev-muted md:pt-3">{group.category}</h3>
+              <ul className="flex flex-wrap gap-x-2 gap-y-3">
                 {group.skills.map((skill) => (
-                  <li key={skill} className="rounded-md border border-dev-border bg-dev-bg px-2 py-1 text-xs text-dev-text">
+                  <li key={skill} className="keycap">
                     {skill}
                   </li>
                 ))}
