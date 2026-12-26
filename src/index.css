@@ -3,40 +3,42 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    background-color: #0b0d11;
+    color: #e6edf3;
+  }
+
   body {
-    @apply bg-[#0a0d14] text-slate-100 antialiased min-h-screen;
+    @apply bg-dev-bg text-dev-text antialiased min-h-screen;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  /* Accessibility: visible keyboard focus ring on all interactive elements */
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid #00e5ff;
+    outline: 2px solid #58a6ff;
     outline-offset: 2px;
     border-radius: 6px;
   }
 
-  /* Custom Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #0a0d14;
+    background: #0b0d11;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1f293d;
+    background: #21262d;
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #00c6ff;
+    background: #30363d;
   }
 }
 
-/* Accessibility: screen-reader-only utility */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -49,76 +51,48 @@
   border: 0;
 }
 
-/* Accessibility: skip-to-content link (visible only on keyboard focus) */
 .skip-link {
   position: fixed;
   top: -100px;
   left: 1rem;
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  background: #00e5ff;
-  color: #0a0d14;
-  font-weight: 700;
+  background: #2f81f7;
+  color: #ffffff;
+  font-weight: 600;
   font-size: 0.875rem;
-  border-radius: 0 0 0.75rem 0.75rem;
+  border-radius: 0 0 0.5rem 0.5rem;
   transition: top 0.2s ease;
 }
 .skip-link:focus {
   top: 0;
 }
 
-/* Custom Glassmorphism Classes */
-.glass-panel {
-  background: rgba(18, 23, 35, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Clean developer surface card */
+.dev-card {
+  background-color: #11151c;
+  border: 1px solid #21262d;
 }
 
-.glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.dev-card-interactive {
+  background-color: #11151c;
+  border: 1px solid #21262d;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 
-.glass-panel-hover:hover {
-  background: rgba(26, 33, 50, 0.85);
-  border-color: rgba(0, 198, 255, 0.4);
-  box-shadow: 0 10px 30px -10px rgba(0, 198, 255, 0.25);
-  transform: translateY(-4px);
+.dev-card-interactive:hover {
+  background-color: #151a23;
+  border-color: #38414e;
+  transform: translateY(-3px);
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #00e5ff 0%, #ae81ff 50%, #ffffff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gradient-border {
-  position: relative;
-  border-radius: 1rem;
-}
-.gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: 1rem;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(0,229,255,0.5), rgba(174,129,255,0.5));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* ---------------------------------------------------------------
-   Scroll-reveal animation (GPU-accelerated: opacity + transform)
-   Used by the reusable <Reveal /> component.
---------------------------------------------------------------- */
+/* Scroll-reveal animation (isolated on outer wrapper so hover transforms never clash) */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(16px);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 .reveal.is-visible {
@@ -126,29 +100,6 @@
   transform: translateY(0);
 }
 
-/* Aurora sweep for the hero heading gradient — subtle, slow */
-.gradient-text {
-  background-size: 200% auto;
-  animation: aurora-shift 8s ease-in-out infinite alternate;
-}
-@keyframes aurora-shift {
-  0% { background-position: 0% center; }
-  100% { background-position: 100% center; }
-}
-
-/* Very subtle film-grain noise overlay (fixed, behind content) */
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ---------------------------------------------------------------
-   Respect user's reduced-motion preference across the whole site.
---------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -162,4 +113,51 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* Custom cursor (classes are added by Cursor.jsx on mouse devices only) */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #58a6ff;
+}
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1.5px solid rgba(88, 166, 255, 0.55);
+  transition: width 0.15s, height 0.15s, margin 0.15s, background-color 0.15s, opacity 0.15s;
+}
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+.has-cursor .cursor-dot,
+.has-cursor .cursor-ring {
+  opacity: 1;
+}
+.cursor-link .cursor-ring {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  background: rgba(47, 129, 247, 0.14);
+}
+.cursor-text.has-cursor input,
+.cursor-text.has-cursor textarea {
+  cursor: text !important;
+}
+.cursor-text .cursor-dot,
+.cursor-text .cursor-ring {
+  opacity: 0;
 }

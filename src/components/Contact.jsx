@@ -1,21 +1,13 @@
 import React, { useState } from 'react';
 import { personalData } from '../data/portfolioData';
-import { Mail, Linkedin, Github, Copy, Check, Send, Sparkles, Loader2, AlertCircle } from 'lucide-react';
+import { AtSign, Copy, Check, Github, Linkedin, Mail, Send, Loader2, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import SectionHeader from './SectionHeader';
 import Reveal from './Reveal';
 
-/**
- * Web3Forms access key — enables real email delivery to your inbox.
- * Get a free key in ~30s at https://web3forms.com (enter your email, no signup).
- * You can hardcode it below OR set VITE_WEB3FORMS_ACCESS_KEY in Vercel env vars.
- * (Web3Forms access keys are safe to expose publicly — they only allow
- *  submissions to the single email address you registered.)
- */
 const WEB3FORMS_ACCESS_KEY =
   import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '6a17ccce-ae4c-4387-8e66-58b56e871d83';
 
-// Accepts any properly-shaped local@domain.tld address — not tied to one provider.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validateForm(formData) {
@@ -24,7 +16,8 @@ function validateForm(formData) {
 
   const email = formData.get('email')?.trim() || '';
   if (!email) errors.email = 'Please enter your email.';
-  else if (!EMAIL_RE.test(email)) errors.email = 'Please enter a valid email address (e.g. name@example.com).';
+  else if (!EMAIL_RE.test(email))
+    errors.email = 'Please enter a valid email address (e.g. name@example.com).';
 
   if (!formData.get('subject')?.trim()) errors.subject = 'Please enter a subject.';
   if (!formData.get('message')?.trim()) errors.message = 'Please enter a message.';
@@ -33,7 +26,7 @@ function validateForm(formData) {
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
+  const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
 
@@ -43,7 +36,7 @@ export default function Contact() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      /* clipboard unavailable — non-critical */
+      /* clipboard unavailable */
     }
   };
 
@@ -52,7 +45,6 @@ export default function Contact() {
     const form = e.target;
     const formData = new FormData(form);
 
-    // Honeypot: if the hidden field is filled, it's a bot — silently succeed.
     if (formData.get('botcheck')) return;
 
     const errors = validateForm(formData);
@@ -66,7 +58,6 @@ export default function Contact() {
     setStatus('submitting');
     setErrorMsg('');
 
-    // Payload for Web3Forms.
     const payload = {
       access_key: WEB3FORMS_ACCESS_KEY,
       subject: `Portfolio Contact: ${formData.get('subject') || 'New message'}`,
@@ -76,7 +67,6 @@ export default function Contact() {
       message: formData.get('message'),
     };
 
-    // If no key configured, fall back to a mailto so the form never dead-ends.
     if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY') {
       const body = `Name: ${payload.name}%0D%0AEmail: ${payload.email}%0D%0A%0D%0A${encodeURIComponent(
         formData.get('message') || ''
@@ -103,12 +93,12 @@ export default function Contact() {
         setStatus('success');
         setFieldErrors({});
         form.reset();
-        confetti({ particleCount: 80, spread: 60, origin: { y: 0.7 } });
+        confetti({ particleCount: 70, spread: 55, origin: { y: 0.7 } });
         setTimeout(() => setStatus('idle'), 6000);
       } else {
         throw new Error(data.message || 'Submission failed');
       }
-    } catch (err) {
+    } catch {
       setStatus('error');
       setErrorMsg(
         'Something went wrong sending your message. Please email me directly at ' +
@@ -117,7 +107,6 @@ export default function Contact() {
     }
   };
 
-  // Clears a field's error as soon as the user starts fixing it.
   const handleFieldChange = (e) => {
     const { name } = e.target;
     if (fieldErrors[name]) {
@@ -132,129 +121,71 @@ export default function Contact() {
   const isSubmitting = status === 'submitting';
 
   return (
-    <section id="contact" className="py-24 relative z-10" aria-labelledby="contact-heading">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Section Header */}
+    <section id="contact" className="py-12 md:py-16 bg-[#0e1117]" aria-labelledby="contact-heading">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          icon={Mail}
-          badge="Get in Touch"
-          accent="cyan"
-          title={
-            <>
-              <span id="contact-heading">
-                Let's Build <span className="gradient-text">Together</span>
-              </span>
-            </>
-          }
-          description="Open for software engineering internships, full-stack development roles, and open-source collaborations."
+          title={<span id="contact-heading">Contact</span>}
+          description="I am open to software engineering internships, full-stack roles and collaborations."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-          {/* Left Column: Direct Contact Info & Copy Buttons */}
-          <Reveal className="lg:col-span-5 space-y-6">
-
-            {/* Primary Contact Card */}
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800/80 space-y-6">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-cyan-400" aria-hidden="true" />
-                <span>Contact Channels</span>
-              </h3>
-
-              {/* Copy Email Bar */}
-              <div className="p-4 rounded-2xl bg-[#0a0d14] border border-slate-800 flex items-center justify-between gap-3">
-                <div className="truncate">
-                  <span className="block text-[10px] font-mono text-slate-500 uppercase">Primary Email</span>
-                  <span className="text-xs sm:text-sm font-mono text-cyan-300 font-semibold truncate block">
-                    {personalData.emails.primary}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label={copied ? 'Email address copied' : `Copy email address ${personalData.emails.primary}`}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/60 text-cyan-300 border border-cyan-500/40 text-xs font-mono transition-all shrink-0"
-                >
-                  {copied ? <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
-                  <span>{copied ? 'Copied!' : 'Copy'}</span>
-                </button>
-              </div>
-
-              {/* Secondary Email */}
-              <div className="p-4 rounded-2xl bg-[#0a0d14] border border-slate-800">
-                <span className="block text-[10px] font-mono text-slate-500 uppercase">Secondary Email</span>
-                <a
-                  href={`mailto:${personalData.emails.secondary}`}
-                  className="text-xs sm:text-sm font-mono text-purple-300 font-semibold hover:underline block mt-0.5"
-                >
-                  {personalData.emails.secondary}
-                </a>
-              </div>
-
-              {/* Social Channels List */}
-              <div className="space-y-3 pt-2">
-                <a
-                  href={personalData.socials.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Connect with Qadees Asghar on LinkedIn (opens in a new tab)"
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-[#0a0d14]/80 border border-slate-800 hover:border-cyan-500/40 text-slate-200 hover:text-cyan-400 transition-all group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-xl bg-slate-900 text-cyan-400">
-                      <Linkedin className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <span className="block text-xs sm:text-sm font-bold">LinkedIn</span>
-                      <span className="block text-[10px] font-mono text-slate-500">Connect Professionally</span>
-                    </div>
-                  </div>
-                  <span className="text-xs font-mono text-cyan-400 group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
-                </a>
-
-                <a
-                  href={personalData.socials.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="View Qadees Asghar's repositories on GitHub (opens in a new tab)"
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-[#0a0d14]/80 border border-slate-800 hover:border-purple-500/40 text-slate-200 hover:text-purple-300 transition-all group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-xl bg-slate-900 text-purple-400">
-                      <Github className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <span className="block text-xs sm:text-sm font-bold">GitHub Repositories</span>
-                      <span className="block text-[10px] font-mono text-slate-500">Explore Open Source</span>
-                    </div>
-                  </div>
-                  <span className="text-xs font-mono text-purple-300 group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
-                </a>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <Reveal className="lg:col-span-5">
+            <div className="grid grid-cols-2 gap-3">
+              <a
+                href={personalData.socials.emailPrimary}
+                className="col-span-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-dev-accent hover:bg-dev-accentHover text-white text-sm font-semibold transition-colors"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                Email me
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label={copied ? 'Email address copied' : `Copy email address ${personalData.emails.primary}`}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-dev-borderStrong text-sm font-semibold text-dev-text hover:bg-dev-elevated transition-colors"
+              >
+                {copied ? (
+                  <Check className="w-4 h-4 text-dev-green" aria-hidden="true" />
+                ) : (
+                  <Copy className="w-4 h-4" aria-hidden="true" />
+                )}
+                {copied ? 'Copied' : 'Copy email'}
+              </button>
+              <a href={personalData.socials.emailSecondary} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-dev-borderStrong text-sm font-semibold text-dev-text hover:bg-dev-elevated transition-colors">
+                <AtSign className="w-4 h-4" aria-hidden="true" />
+                Second email
+              </a>
+              <a href={personalData.socials.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-dev-borderStrong text-sm font-semibold text-dev-text hover:bg-dev-elevated transition-colors">
+                <Linkedin className="w-4 h-4" aria-hidden="true" />
+                LinkedIn
+              </a>
+              <a href={personalData.socials.github} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-dev-borderStrong text-sm font-semibold text-dev-text hover:bg-dev-elevated transition-colors">
+                <Github className="w-4 h-4" aria-hidden="true" />
+                GitHub
+              </a>
             </div>
-
           </Reveal>
 
-          {/* Right Column: Direct Message Form */}
-          <Reveal className="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800/80" delay={120}>
-            <h3 className="text-xl font-bold text-white mb-6">
-              Send a Direct Message
-            </h3>
+          {/* Right Column: Web3Forms Contact Form */}
+          <Reveal className="lg:col-span-7 dev-card p-6 sm:p-8 rounded-xl" delay={80}>
+            <h3 className="text-lg font-bold text-white mb-5">Send a message</h3>
 
             {status === 'success' ? (
-              <div className="p-8 rounded-2xl bg-cyan-950/40 border border-cyan-500/40 text-center space-y-3 animate-fadeIn" role="status" aria-live="polite">
-                <div className="w-12 h-12 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto">
-                  <Check className="w-6 h-6" aria-hidden="true" />
+              <div
+                className="p-8 rounded-xl bg-[#0d1117] border border-dev-green/40 text-center space-y-3 animate-fadeIn"
+                role="status"
+                aria-live="polite"
+              >
+                <div className="w-11 h-11 rounded-full bg-dev-green/15 text-dev-green flex items-center justify-center mx-auto">
+                  <Check className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <h4 className="text-lg font-bold text-white">Message Sent Successfully!</h4>
-                <p className="text-slate-300 text-xs sm:text-sm">
-                  Thank you for reaching out! Qadees will get back to you as soon as possible.
+                <h4 className="text-base font-bold text-white">Message sent</h4>
+                <p className="text-dev-muted text-sm">
+                  Thank you for reaching out. I will get back to you as soon as possible.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                {/* Honeypot spam trap — hidden from real users */}
                 <input
                   type="checkbox"
                   name="botcheck"
@@ -267,7 +198,12 @@ export default function Contact() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-mono text-slate-400 mb-1.5 uppercase">Your Name</label>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-mono text-dev-muted mb-1.5"
+                    >
+                      Your name
+                    </label>
                     <input
                       id="contact-name"
                       name="name"
@@ -278,15 +214,22 @@ export default function Contact() {
                       onChange={handleFieldChange}
                       aria-invalid={Boolean(fieldErrors.name)}
                       aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
-                      className="w-full px-4 py-3 rounded-xl bg-[#0a0d14] border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-cyan-500 font-sans"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#0d1117] border border-dev-border text-white placeholder-slate-400 text-sm focus:outline-none focus:border-dev-accent"
                     />
                     {fieldErrors.name && (
-                      <p id="contact-name-error" className="mt-1 text-[11px] text-red-400" role="alert">{fieldErrors.name}</p>
+                      <p id="contact-name-error" className="mt-1 text-xs text-red-400" role="alert">
+                        {fieldErrors.name}
+                      </p>
                     )}
                   </div>
 
                   <div>
-                    <label htmlFor="contact-email" className="block text-xs font-mono text-slate-400 mb-1.5 uppercase">Your Email</label>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-mono text-dev-muted mb-1.5"
+                    >
+                      Your email
+                    </label>
                     <input
                       id="contact-email"
                       name="email"
@@ -297,52 +240,72 @@ export default function Contact() {
                       onChange={handleFieldChange}
                       aria-invalid={Boolean(fieldErrors.email)}
                       aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
-                      className="w-full px-4 py-3 rounded-xl bg-[#0a0d14] border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-cyan-500 font-sans"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#0d1117] border border-dev-border text-white placeholder-slate-400 text-sm focus:outline-none focus:border-dev-accent"
                     />
                     {fieldErrors.email && (
-                      <p id="contact-email-error" className="mt-1 text-[11px] text-red-400" role="alert">{fieldErrors.email}</p>
+                      <p id="contact-email-error" className="mt-1 text-xs text-red-400" role="alert">
+                        {fieldErrors.email}
+                      </p>
                     )}
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="contact-subject" className="block text-xs font-mono text-slate-400 mb-1.5 uppercase">Subject</label>
+                  <label
+                    htmlFor="contact-subject"
+                    className="block text-xs font-mono text-dev-muted mb-1.5"
+                  >
+                    Subject
+                  </label>
                   <input
                     id="contact-subject"
                     name="subject"
                     type="text"
                     required
-                    placeholder="Project Inquiry / Job Opportunity"
+                    placeholder="Project or internship enquiry"
                     onChange={handleFieldChange}
                     aria-invalid={Boolean(fieldErrors.subject)}
                     aria-describedby={fieldErrors.subject ? 'contact-subject-error' : undefined}
-                    className="w-full px-4 py-3 rounded-xl bg-[#0a0d14] border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-cyan-500 font-sans"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#0d1117] border border-dev-border text-white placeholder-slate-400 text-sm focus:outline-none focus:border-dev-accent"
                   />
                   {fieldErrors.subject && (
-                    <p id="contact-subject-error" className="mt-1 text-[11px] text-red-400" role="alert">{fieldErrors.subject}</p>
+                    <p id="contact-subject-error" className="mt-1 text-xs text-red-400" role="alert">
+                      {fieldErrors.subject}
+                    </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="block text-xs font-mono text-slate-400 mb-1.5 uppercase">Message</label>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-mono text-dev-muted mb-1.5"
+                  >
+                    Message
+                  </label>
                   <textarea
                     id="contact-message"
                     name="message"
-                    rows={4}
+                    rows={5}
                     required
-                    placeholder="Hello Qadees, I'd like to discuss a project..."
+                    placeholder="Hello Qadees, I'd like to discuss..."
                     onChange={handleFieldChange}
                     aria-invalid={Boolean(fieldErrors.message)}
                     aria-describedby={fieldErrors.message ? 'contact-message-error' : undefined}
-                    className="w-full px-4 py-3 rounded-xl bg-[#0a0d14] border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-cyan-500 font-sans"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#0d1117] border border-dev-border text-white placeholder-slate-400 text-sm focus:outline-none focus:border-dev-accent"
                   />
                   {fieldErrors.message && (
-                    <p id="contact-message-error" className="mt-1 text-[11px] text-red-400" role="alert">{fieldErrors.message}</p>
+                    <p id="contact-message-error" className="mt-1 text-xs text-red-400" role="alert">
+                      {fieldErrors.message}
+                    </p>
                   )}
                 </div>
 
                 {status === 'error' && (
-                  <div className="flex items-start gap-2 p-3 rounded-xl bg-red-950/40 border border-red-500/40 text-red-300 text-xs" role="alert" aria-live="assertive">
+                  <div
+                    className="flex items-start gap-2 p-3 rounded-lg bg-red-950/40 border border-red-500/40 text-red-300 text-xs"
+                    role="alert"
+                    aria-live="assertive"
+                  >
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{errorMsg}</span>
                   </div>
@@ -351,7 +314,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-black font-bold text-sm shadow-xl shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full py-3.5 rounded-lg bg-dev-accent hover:bg-dev-accentHover text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
@@ -361,23 +324,19 @@ export default function Contact() {
                   ) : (
                     <>
                       <Send className="w-4 h-4" aria-hidden="true" />
-                      <span>Send Message</span>
+                      <span>Send message</span>
                     </>
                   )}
                 </button>
               </form>
             )}
           </Reveal>
-
         </div>
 
-        {/* Global Footer */}
-        <footer className="mt-24 pt-8 border-t border-slate-800/80 text-center">
-          <p className="text-xs text-slate-400 font-mono">
-            Built with ❤️ by Qadees Asghar
-          </p>
+        {/* Footer */}
+        <footer className="mt-16 pt-8 border-t border-dev-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-dev-muted">
+          <p>&copy; {new Date().getFullYear()} Qadees Asghar · UET Lahore</p>
         </footer>
-
       </div>
     </section>
   );
