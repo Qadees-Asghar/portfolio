@@ -204,3 +204,9 @@ export const skillsMatrix = [
     skills: ["Claude Code", "Gemini", "Google AI Studio", "Antigravity"],
   },
 ];
+
+export const certificatesData = [
+  { title: "Cloud Forge AI Hackathon '26", issuer: "AWS Student Builder Group, UET Lahore", date: "Participation, 2026", image: "/certificates/cloud-forge-hackathon.webp", width: 1337, height: 953 },
+  { title: "Google AI Studio Workshop", issuer: "Google Developer Groups on Campus, UET Lahore", date: "December 2026", image: "/certificates/google-ai-studio.webp", width: 1400, height: 990 },
+  { title: "Introduction to CSS", issuer: "Simplilearn SkillUp", date: "January 2026", image: "/certificates/intro-to-css.webp", width: 1041, height: 734 },
+];

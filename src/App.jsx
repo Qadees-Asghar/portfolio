@@ -7,6 +7,7 @@ import Cursor from './components/Cursor';
 
 const Projects = lazy(() => import('./components/Projects'));
 const Education = lazy(() => import('./components/Education'));
+const Certificates = lazy(() => import('./components/Certificates'));
 const Skills = lazy(() => import('./components/Skills'));
 const Contact = lazy(() => import('./components/Contact'));
 
@@ -31,6 +32,7 @@ export default function App() {
         <Suspense fallback={<SectionFallback />}>
           <Projects selectedProject={selectedProject} setSelectedProject={setSelectedProject} />
           <Education />
+          <Certificates />
           <Skills />
           <Contact />
         </Suspense>

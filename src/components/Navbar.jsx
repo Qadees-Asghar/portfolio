@@ -16,6 +16,7 @@ export default function Navbar({ hidden }) {
     { name: 'About', href: '#about' },
     { name: 'Projects', href: '#projects' },
     { name: 'Education', href: '#education' },
+    { name: 'Certificates', href: '#certificates' },
     { name: 'Skills', href: '#skills' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -53,7 +54,7 @@ export default function Navbar({ hidden }) {
 
         {/* Desktop Nav Links (lg+ prevents 768px tablet overflow) */}
         <nav
-          className="hidden lg:flex items-center gap-1 bg-dev-surface px-2 py-1 rounded-lg border border-dev-border"
+          className="hidden xl:flex items-center gap-1 bg-dev-surface px-2 py-1 rounded-lg border border-dev-border"
           aria-label="Primary navigation"
         >
           {navLinks.map((link) => (
@@ -68,7 +69,7 @@ export default function Navbar({ hidden }) {
         </nav>
 
         {/* Desktop Quick Actions */}
-        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+        <div className="hidden xl:flex items-center gap-2.5 shrink-0">
           <a
             href={personalData.socials.github}
             target="_blank"
@@ -99,7 +100,7 @@ export default function Navbar({ hidden }) {
         </div>
 
         {/* Tablet & Mobile Controls (< 1024px) */}
-        <div className="flex lg:hidden items-center gap-2">
+        <div className="flex xl:hidden items-center gap-2">
           <a
             href={personalData.cvUrl}
             download={personalData.cvFileName}
@@ -126,7 +127,7 @@ export default function Navbar({ hidden }) {
         <nav
           id="mobile-menu"
           aria-label="Mobile navigation"
-          className="lg:hidden bg-dev-bg/98 border-b border-dev-border px-4 pt-3 pb-5 mt-3 space-y-3 backdrop-blur-md"
+          className="xl:hidden bg-dev-bg/98 border-b border-dev-border px-4 pt-3 pb-5 mt-3 space-y-3 backdrop-blur-md"
         >
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => (

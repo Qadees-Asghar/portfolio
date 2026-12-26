@@ -128,7 +128,7 @@ export default function Contact() {
           description="I am open to software engineering internships, full-stack roles and collaborations."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <Reveal className="lg:col-span-5">
             <div className="grid grid-cols-2 gap-3">
               <a
